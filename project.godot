@@ -1,0 +1,33 @@
+; Engine configuration file.
+; Pool 8 Local, Godot 4.4.1.
+
+config_version=5
+
+[application]
+
+config/name="Pool 8 Local"
+config/description="Two-player local 8-ball pool for Android. Works offline."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.png"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=0
+window/handheld/orientation=0
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="res://fonts/DejaVuSans.ttf"
+
+[input]
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
