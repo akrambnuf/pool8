@@ -61,7 +61,10 @@ jobs:
           sed -i "s|__DEBUG_KEYSTORE__|$HOME/.android/debug.keystore|" export_presets.cfg
 
       - name: Import project
-        run: $HOME/godot-bin/godot --headless --path . --import
+        # The first import on a fresh checkout cannot finish the font import; the second one does.
+        run: |
+          $HOME/godot-bin/godot --headless --path . --import || true
+          $HOME/godot-bin/godot --headless --path . --import
 
       - name: Physics and rules tests
         run: timeout 300 $HOME/godot-bin/godot --headless --path . -s res://tests/test_physics.gd
